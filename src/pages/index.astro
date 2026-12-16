@@ -10,10 +10,8 @@ const stops = [
 <BaseLayout pageClass="journey-home" title="Xiao Wang | Journey">
   <section class="intro" aria-labelledby="intro-title">
     <div><p class="eyebrow">A corner of the internet</p><h1 id="intro-title">Hello, I’m<br />Xiao Wang<span>.</span></h1><p>I’m an engineer and analytics lead at Musket in Houston. I build models and tools that help people make sense of commodity markets.</p></div>
-    <svg class="sketch" viewBox="0 0 240 205" aria-hidden="true">
-      <path d="M23 176q96-7 194 0M96 173l24-54 40-46M121 120l-17-7 42-54M138 48q25-30 55-11l23 30-75 17zM89 174q24-20 53-1" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M148 85l-58 65 106-54z" fill="#9bb8f3" opacity=".35"/><path d="m81 109 8 4m-15 17 6 1m100-35-4 8m17-7 2 7" stroke="#2857d5" stroke-width="2.5" stroke-linecap="round"/>
-    </svg>
+    <img class="desk" src="/images/journey/desk.webp" width="1100" height="880"
+      fetchpriority="high" alt="A blue desk lamp lighting a laptop and market charts, with Houston in the background" />
   </section>
   <nav class="index-links" aria-label="Home sections"><a href="#journey"><i>i</i> journey</a><a href="#work"><i>ii</i> work</a><a href="/cv/"><i>iii</i> cv</a><a href="#contact"><i>iv</i> socials</a></nav>
   <section id="journey" class="journal-section" aria-labelledby="journey-title">
@@ -27,10 +25,10 @@ const stops = [
       <ol class="city-list">
         {stops.map((s, i) => {
           const id = s.city.toLowerCase();
-          const alt = ['Illustration of the Temple of Heaven in Beijing', 'Illustration of the Chicago skyline along Lake Michigan', 'Illustration of Boston brownstones', 'Illustration of the Houston skyline from Buffalo Bayou Park'][i];
+          const alt = ['Illustration of the Temple of Heaven in Beijing', 'A sightseeing boat on the Chicago River between downtown towers', 'Autumn leaves and brick homes along a cobbled street in Beacon Hill', 'Illustration of the Houston skyline from Buffalo Bayou Park'][i];
           return <li id={id} class="city-stop">
             <span class="city-dot" aria-hidden="true"></span>
-            <img class="city-image" src={'/images/journey/' + id + '.svg'} width="480" height="270" alt={alt} loading="lazy" />
+            <img class="city-image" src={'/images/journey/' + id + '.webp'} width="832" height="468" alt={alt} loading="lazy" />
             <div class="city-copy"><p class="eyebrow">{s.chapter}</p><h3>{s.city}</h3><p class="chapter-title">{s.title}</p><p>{s.copy}</p></div>
           </li>;
         })}
@@ -89,10 +87,11 @@ const stops = [
   }
 </script>
 <style>
-  .intro{display:grid;grid-template-columns:minmax(0,1fr) .45fr;gap:2rem;align-items:center;padding:clamp(3.5rem,10vw,7rem) 0 2.4rem}
+  .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(1rem,3vw,3rem);align-items:center;padding:clamp(3.5rem,10vw,7rem) 0 2.4rem}
+  .intro h1{font-size:clamp(3rem,7vw,6.45rem)}
   .intro h1 span{color:var(--accent)}
   .intro p:last-child{max-width:34rem;margin:1.6rem 0 0;color:var(--muted);font-size:1.125rem}
-  .sketch{width:100%;max-width:16rem;color:var(--accent);transform:rotate(4deg)}
+  .desk{width:100%;height:auto;mix-blend-mode:multiply}
   .index-links,.city-links{display:flex;flex-wrap:wrap;gap:.65rem 1.65rem;border-block:1px solid var(--line);padding:1rem 0}
   .index-links a,.city-links a,.journal-link{font-weight:600;color:var(--accent)}
   .index-links a:hover,.city-links a:hover,.journal-link:hover{text-decoration:underline;text-underline-offset:4px}
@@ -122,7 +121,8 @@ const stops = [
   #work p:not(.eyebrow){color:var(--muted);max-width:38rem}
   @media(max-width:700px){
     .intro{grid-template-columns:1fr;gap:1rem}
-    .sketch{width:8rem;justify-self:end}
+    .desk{width:min(96%,24rem);justify-self:center}
+    .intro h1{font-size:clamp(2.55rem,10.5vw,4.2rem)}
     .route-line{left:.75rem}
     .city-stop,.city-stop:nth-child(even){grid-template-columns:1.5rem minmax(0,1fr);gap:.85rem 1rem;padding:1rem 0 2rem}
     .city-stop .city-dot{grid-area:1/1;align-self:start;margin-top:.6rem}
