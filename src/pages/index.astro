@@ -36,7 +36,44 @@ const stops = [
     </div>
   </section>
   <section id="work" class="journal-section" aria-labelledby="work-title">
-    <p class="eyebrow">ii / At Musket</p><h2 id="work-title">Work</h2><p>My team works on trading risk, vessel tracking and global flows, and the data tools that bring research into daily decisions.</p><a class="journal-link" href="/cv/">Read my CV ↗</a>
+    <div class="work-intro">
+      <p class="eyebrow">ii / Musket Corporation</p>
+      <h2 id="work-title">Work</h2>
+      <p class="work-lead">
+        I lead the analytics team at Musket in Houston. My job starts with a
+        trader’s question and often ends with a model or a tool my team builds
+        for the trading desk.
+      </p>
+    </div>
+    <div class="work-feature">
+      <figure data-reveal>
+        <img src="/images/ship-channel.webp" width="1200" height="800"
+          alt="A tanker and tug passing storage tanks along the Houston Ship Channel"
+          loading="lazy" decoding="async" />
+        <figcaption>Houston Ship Channel, Texas</figcaption>
+      </figure>
+      <div class="projects">
+        <article data-reveal>
+          <h3>Vessel tracking</h3>
+          <p>How much diesel is leaving the Gulf Coast? We track individual
+            cargoes and combine them into export trends, so traders can see
+            where fuel is heading and how much is still at sea.</p>
+        </article>
+        <article data-reveal>
+          <h3>Portfolio risk</h3>
+          <p>I helped build our in-house value at risk (VaR) model.
+            Traders can see how much risk they’re taking across the portfolio
+            and which trading books contribute most.</p>
+        </article>
+        <article data-reveal>
+          <h3>Fair value models</h3>
+          <p>We compare market prices for crude oil, gasoline and diesel
+            with our models’ estimates. When the two diverge, traders can
+            investigate what the market is pricing in that the model might miss.</p>
+        </article>
+        <a class="journal-link" href="/cv/">View my full CV <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
   </section>
 </BaseLayout>
 <script>
@@ -117,8 +154,71 @@ const stops = [
   .has-motion .city-stop:not(.is-reached) .city-image{opacity:.76;transform:translateY(.7rem) scale(.98)}
   .city-stop:target h3{color:var(--accent)}
   .chapter-title{font-weight:600;color:var(--ink);margin:.55rem 0}
-  #work h2{margin-bottom:1rem}
-  #work p:not(.eyebrow){color:var(--muted);max-width:38rem}
+  #work {
+    margin-top: 1.5rem;
+    padding-block: clamp(3.5rem, 6vw, 5rem);
+    border-top: 1px solid var(--line);
+  }
+  .work-intro {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: .75rem 2rem;
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  }
+  .work-intro .eyebrow { margin: 0; }
+  .work-intro h2 { grid-column: 1; }
+  .work-lead {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: end;
+    margin: 0;
+    max-width: 54ch;
+    font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+    line-height: 1.55;
+    letter-spacing: -.018em;
+    text-wrap: pretty;
+  }
+  .work-feature {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+  .work-feature figure { margin: 0; }
+  .work-feature img { width: 100%; border-radius: 1rem; }
+  .work-feature figcaption {
+    font-size: .875rem;
+    color: var(--muted);
+    margin-top: .65rem;
+  }
+  .projects { counter-reset: project; }
+  .projects article {
+    position: relative;
+    padding: 0 0 1.35rem 2.7rem;
+    margin-bottom: 1.35rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .projects article::before {
+    counter-increment: project;
+    content: counter(project, decimal-leading-zero);
+    position: absolute;
+    top: .1rem;
+    left: 0;
+    font-size: .85rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+  }
+  .projects h3 { font-size: clamp(1.4rem, 2vw, 1.8rem); letter-spacing: -.03em; }
+  .projects p { margin: .65rem 0 0; color: var(--muted); text-wrap: pretty; }
+  .projects .journal-link { display: inline-block; padding-block: .4rem; }
+  @media (min-width: 861px) and (min-height: 650px) {
+    .work-feature figure { position: sticky; top: 7.5rem; }
+  }
+  @media (max-width: 860px) {
+    .work-intro, .work-feature { grid-template-columns: 1fr; }
+    .work-lead { grid-area: auto; margin-top: .5rem; }
+    .projects article { padding-left: 2rem; }
+  }
   @media(max-width:700px){
     .intro{grid-template-columns:1fr;gap:1rem}
     .desk{width:min(96%,24rem);justify-self:center}
