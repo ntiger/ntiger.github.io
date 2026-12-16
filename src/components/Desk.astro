@@ -1,0 +1,204 @@
+---
+const destinations = [
+  ['Journey', '#journey'], ['Work', '#work'], ['About me', '/about/'], ['CV', '/cv/'], ['Contact', '#contact']
+];
+---
+<section class="night" aria-labelledby="intro-title">
+  <div class="skyline" aria-hidden="true"></div>
+  <div class="stage">
+    <svg class="scene" aria-hidden="true" focusable="false" width="100%" height="100%">
+      <defs>
+        <linearGradient id="light">
+          <stop stop-color="#ffdf8d" stop-opacity="0" />
+          <stop offset=".62" stop-color="#ffefa9" stop-opacity=".095" />
+          <stop offset="1" stop-color="#fff5bf" stop-opacity=".36" />
+        </linearGradient>
+        <linearGradient id="feather" x2="0%" y2="100%">
+          <stop stop-color="white" stop-opacity="0"/>
+          <stop offset=".32" stop-color="white" />
+          <stop offset=".68" stop-color="white" />
+          <stop offset="1" stop-color="white" stop-opacity="0"/>
+        </linearGradient>
+        <mask id="falloff"><rect x="-1700" y="-310" width="1600" height="620" fill="url(#feather)"/></mask>
+        <linearGradient id="enamel" x1="0" y1="0" x2=".3" y2="1">
+          <stop stop-color="#b6e6ff"/><stop offset=".23" stop-color="#72b2ff"/>
+          <stop offset=".55" stop-color="#3474dc"/><stop offset=".9" stop-color="#1846a8"/>
+          <stop offset="1" stop-color="#103170"/>
+        </linearGradient>
+        <radialGradient id="glow">
+          <stop stop-color="#fff6c0" stop-opacity=".8"/><stop offset="1" stop-color="#ffe38e" stop-opacity="0"/>
+        </radialGradient>
+        <g id="bolt">
+          <circle r="17" fill="#fbedd3"/><circle r="10" fill="#edac55"/><path d="M-4 4L4 -4"/>
+        </g>
+        <path id="spark" d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z"/>
+      </defs>
+      <g fill="#fff4c5" class="stars">
+        <use href="#spark" x="49%" y="13%"/><use href="#spark" x="93%" y="29%"/>
+        <use href="#spark" x="44%" y="78%"/><use href="#spark" x="84%" y="10%"/>
+        <circle cx="56%" cy="66%" r="2"/><circle cx="95%" cy="57%" r="2"/>
+        <circle cx="51%" cy="54%" r="1.6"/><circle cx="38%" cy="26%" r="1.6"/>
+        <circle cx="63%" cy="8%" r="1.6"/><circle cx="89%" cy="40%" r="1.6"/>
+      </g>
+      <g class="lamp" stroke="#0c275c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="url(#enamel)">
+        <ellipse cy="24" rx="158" ry="18" fill="#0b205a" opacity=".5" stroke="none"/>
+        <path d="M-106 4Q-104 -16 0 -17T106 4V18C100 45 -102 45 -106 18Z"/>
+        <ellipse cy="5" rx="106" ry="21"/>
+        <path d="M-90 4Q-85 -6 -42 -7" fill="none" stroke="#c7ebff"/>
+        <rect x="-24" y="-30" width="48" height="42" rx="8" />
+        <g class="lower" transform="translate(0 -22)">
+          <path d="M-11 -5L96 -195L112 -183L7 7Z"/>
+          <path d="M5 6L113 -187L122 -180L17 10Z" fill="#93cafa"/>
+          <path d="M52 -110L36 -120L78 -197L104 -192" fill="none"/>
+          {Array.from({length:12},(_,i)=><path d="M-9 -4Q-14 7 9 4Q16 -5 -9 -4" transform={`translate(${42+i*4} ${-124-i*7}) rotate(29)`} fill="none" stroke="#ecce93" stroke-width="2.5" />)}
+          <use href="#bolt"/>
+          <g class="upper" transform="translate(108 -190)">
+            <path d="M-1 9L-167 -112L-155 -127L10 -7Z"/>
+            <path d="M-5 -10L-149 -119L-143 -132L9 -13Z" fill="#97d4ff"/>
+            <path d="M-7 -26Q-32 -78 -94 -101T-149 -132" fill="none"/>
+            <use href="#bolt"/>
+            <g class="shade" transform="translate(-156 -121)">
+              <rect x="-56" y="-28" width="55" height="56" rx="10"/>
+              <path d="M-43 -26L-42 26M-33 -26L-32 26M-23 -26L-22 26"/>
+              <use href="#bolt"/>
+              <path d="M-136 -86Q-76 -83 -48 -31V31Q-73 84 -136 86Z"/>
+              <path d="M-120 -73Q-96 -70 -78 -54" stroke="#d8f3ff" stroke-width="6" fill="none"/>
+              <ellipse cx="-136" rx="36" ry="86" fill="#ffb04c"/>
+              <ellipse cx="-138" rx="29" ry="76" fill="#ffde81" stroke="#fff3be" stroke-width="4"/>
+              <path d="M-137 -69L-1700 -296V296L-137 69Q-103 0 -137 -69" stroke="none" fill="url(#light)" mask="url(#falloff)"/>
+              <circle cx="-143" r="115" fill="url(#glow)" stroke="none"/>
+              <ellipse cx="-145" rx="30" ry="35" fill="#fffce5" stroke="#fff1a2" />
+            </g>
+          </g>
+        </g>
+      </g>
+    </svg>
+    <div class="welcome">
+      <p class="hello">Hello, I’m</p>
+      <h1 id="intro-title">Xiao Wang<span>.</span></h1>
+      <p class="description">I lead the analytics team at Musket in Houston, building tools for commodity traders.</p>
+      <nav aria-label="Explore">
+        {destinations.map(([label,href],i) =>
+          <a href={href}><small aria-hidden="true">0{i+1}</small><span>{label}</span><b aria-hidden="true">{href.startsWith('#') ? '↓' : '↗'}</b></a>
+        )}
+      </nav>
+    </div>
+    <p class="signature">Houston, TX</p>
+  </div>
+</section>
+<script>
+  const stage = document.querySelector<HTMLElement>('.stage')!;
+  const lamp = stage.querySelector<SVGGElement>('.lamp')!;
+  const arm = lamp.querySelector<SVGGElement>('.upper')!;
+  const shade = lamp.querySelector<SVGGElement>('.shade')!;
+  const name = stage.querySelector('h1')!;
+  const links = Array.from(stage.querySelectorAll('nav a'));
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let target: Element = name;
+  let preview = 0;
+
+  function aim(at: Element) {
+    target = at;
+    const { width, height, top, left } = stage.getBoundingClientRect();
+    const mobile = matchMedia("(max-width:710px)").matches;
+    const scale = Math.min(width / (mobile ? 750 : 905), height / (mobile ? 1220 : 500), 1.23);
+    const x = width * (mobile ? .805 : .78);
+    const y = height * (mobile ? .79 : .83);
+    const rect = at.getBoundingClientRect();
+    const tx = rect.left - left + Math.min(width * .12, rect.width / 2);
+    const ty = rect.top - top + rect.height / 2;
+    // Rotate the forearm at its elbow, then aim the shade from the new hinge.
+    const tilt = reduced.matches ? 0 : (0.45 - ty / height) * 30;
+    const a = tilt * Math.PI / 180;
+    const hingeX = x + scale * (108 - 156 * Math.cos(a) + 121 * Math.sin(a));
+    const hingeY = y + scale * (-212 - 156 * Math.sin(a) - 121 * Math.cos(a));
+    const angle = Math.atan2(hingeY - ty, hingeX - tx) * 180 / Math.PI;
+    lamp.setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' + scale + ')');
+    arm.style.transform = 'translate(108px,-190px) rotate(' + tilt + 'deg)';
+    shade.style.transform = 'translate(-156px,-121px) rotate(' + (angle - tilt) + 'deg)';
+    lamp.classList.add('ready');
+    links.forEach(link => link.classList.toggle('lit', link === at));
+  }
+  function select(at: Element) {
+    clearTimeout(preview);
+    aim(reduced.matches ? name : at);
+  }
+  for (const link of links) {
+    link.addEventListener('pointerenter', () => select(link));
+    link.addEventListener('focus', () => select(link));
+    link.addEventListener('pointerdown', () => select(link));
+  }
+  // On touchscreens the illustrated side also lets visitors try the lamp without navigating.
+  stage.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'touch' || reduced.matches) return;
+    const bounds = stage.getBoundingClientRect();
+    if (event.clientX - bounds.left < bounds.width * .55 || (event.target as Element).closest('a')) return;
+    select(links[(links.indexOf(target) + 1) % links.length]);
+    preview = window.setTimeout(() => aim(name), 1800);
+  });
+  const reset = () => select(links.find(link => link.matches(':focus-visible')) || name);
+  stage.querySelector('nav')!.addEventListener('pointerleave', reset);
+  stage.addEventListener('focusout', e => { if (!stage.contains(e.relatedTarget as Node)) select(name); });
+  reduced.addEventListener('change', reset);
+  new ResizeObserver(() => aim(target)).observe(stage);
+  document.fonts.ready.then(() => aim(target));
+  aim(name);
+  if (!reduced.matches && !location.hash) {
+    preview = window.setTimeout(() => {
+      aim(links[0]);
+      preview = window.setTimeout(() => aim(name), 1250);
+    }, 850);
+  }
+</script>
+<style>
+  .night {
+    color:#fffdf4;
+    margin-inline:calc(50% - 50vw);
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    background:radial-gradient(ellipse at 78% 80%,#3561ba,transparent 65%),linear-gradient(115deg,#102967,#143a96 72%,#12327f);
+  }
+  .skyline {
+    position:absolute; z-index:-1; inset:0;
+    background:url(/images/journey/houston.webp) right 40% / cover no-repeat;
+    mix-blend-mode:luminosity; opacity:.32;
+    mask-image:linear-gradient(110deg,transparent 33%,black 100%);
+  }
+  .stage { position:relative; width:min(var(--measure),100% - 2 * var(--gutter)); margin:auto; display:grid; align-items:center; min-height:clamp(615px,83svh,820px); padding-block:clamp(3rem,5vw,5rem) }
+  .scene { position:absolute; inset:0; pointer-events:none; overflow:visible }
+  .lamp { visibility:hidden }
+  .ready { visibility:visible }
+  .upper,.shade { transition:transform .6s cubic-bezier(.23,.9,.26,1.12) }
+  .welcome { position:relative; padding-left:3% }
+  .hello { font:italic 500 clamp(1.5rem,2.5vw,2rem)/1.2 var(--heading); margin-bottom:.45rem }
+  h1 { width:fit-content; font-size:clamp(3.4rem,7.8vw,7.2rem); letter-spacing:-.05em }
+  h1 span,.lit small { color:#ffda84 }
+  .description { max-width:min(40ch,48%); font-size:clamp(1rem,1.43vw,1.2rem); line-height:1.5; color:#f0f4ff; margin:.5rem 0 1.8rem }
+  nav { flex-direction:column; gap:0; align-items:flex-start }
+  nav a { display:flex; align-items:center; gap:1.1rem; color:#f2f5ff; font:500 clamp(2rem,3.3vw,3rem)/1.15 var(--heading); letter-spacing:-.035em; padding-block:.28rem; transition:transform .35s,color .25s }
+  small,b { font:500 .78rem/1 var(--font); letter-spacing:.05em }
+  b { opacity:0; font-size:1.25rem; transition:opacity .25s }
+  nav a:is(:hover,:focus-visible,.lit) { color:#ffe197; text-shadow:0 1px 6px #102967; transform:translateX(.45rem) }
+  nav a:is(:hover,:focus-visible,.lit) b { opacity:1 }
+  .signature { position:absolute; bottom:1.2rem; right:0; font-size:.72rem; text-transform:uppercase; letter-spacing:.16em; color:#e3ebff }
+  @media(prefers-reduced-motion:no-preference) {
+    .welcome > :not(nav),nav a { animation:rise .65s ease backwards }
+    nav a:nth-child(1) { animation-delay:.1s }
+    nav a:nth-child(2) { animation-delay:.18s }
+    nav a:nth-child(3) { animation-delay:.26s }
+    nav a:nth-child(4) { animation-delay:.34s }
+    nav a:nth-child(5) { animation-delay:.42s }
+    @keyframes rise { from { opacity:0; translate:0 18px } }
+  }
+  @media(max-width:710px) {
+    .stage { min-height:clamp(580px,82svh,740px); padding-block:2.6rem 3.5rem }
+    .welcome { padding:0 }
+    h1 { font-size:clamp(3rem,13.5vw,4.2rem) }
+    .description { max-width:min(94%,31ch); margin-bottom:2.1rem }
+    nav a { gap:.55rem; font-size:clamp(1.65rem,7.2vw,2.25rem); min-height:48px }
+    small { font-size:.68rem }
+    b { display:none }
+    .skyline { background-position:62% center }
+  }
+</style>
