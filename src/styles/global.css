@@ -904,3 +904,11 @@ nav a:hover,nav a[aria-current=page] {
     color:inherit;
   }
 }
+
+.paper-site{background:#faf3e7;color:#312820;font-family:Georgia,serif;font-size:1.125rem}
+.paper-site .site-header{background:#faf3e7f5;border-color:#d9cbb8}
+.paper-site .site-header a,.paper-site .site-footer a{color:#653f2d}
+.paper-site .site-footer{color:#312820;border-color:#d9cbb8}
+.paper-site .site-footer h2{font-family:Georgia,serif;font-weight:400}
+.paper-site .main,.paper-site .site-footer,.paper-site .header-inner{max-width:900px}
+.paper-site a:focus-visible{outline-color:#875236}
