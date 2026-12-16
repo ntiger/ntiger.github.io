@@ -1,50 +1,137 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 const stops = [
- { city:'Beijing', chapter:'01 / THE START', title:'Learning to build', copy:'I studied software engineering at Beijing University of Technology. That’s where I learned to turn an idea into something that actually runs.', icon:'山' },
- { city:'Chicago', chapter:'02 / FIRST BUILDS', title:'From classroom to code', copy:'I earned my master’s in computer science at the University of Illinois at Chicago and started my software engineering career, including work at Motorola.', icon:'✳' },
- { city:'Boston', chapter:'03 / MARKETS & MODELS', title:'Finding the quant side', copy:'At Nautilus and Fox Capital, I brought software engineering into quantitative research, building tools for testing strategies, managing risk, and making sense of market data.', icon:'↗' },
- { city:'Houston', chapter:'04 / TODAY', title:'Building for commodity trading', copy:'I joined Musket as a Quant Analyst in October 2024 and became Manager of Analytics in June 2025. That August I moved to Houston, with my two boys and our dog along for the drive. Today I lead a team building analytics for commodity trading.', icon:'✦' },
+ { city:'Beijing', chapter:'01 / THE START', title:'Learning to build', copy:'I studied software engineering at Beijing University of Technology. That’s where I learned to turn an idea into something that actually runs.' },
+ { city:'Chicago', chapter:'02 / FIRST BUILDS', title:'From classroom to code', copy:'I earned my master’s in computer science at the University of Illinois at Chicago and started my software engineering career, including work at Motorola.' },
+ { city:'Boston', chapter:'03 / MARKETS & MODELS', title:'Finding the quant side', copy:'At Nautilus and Fox Capital, I brought software engineering into quantitative research, building tools for testing strategies, managing risk, and making sense of market data.' },
+ { city:'Houston', chapter:'04 / TODAY', title:'Building for commodity trading', copy:'I joined Musket as a Quant Analyst in October 2024 and became Manager of Analytics in June 2025. That August I moved to Houston, with my two boys and our dog along for the drive. Today I lead a team building analytics for commodity trading.' },
 ];
 ---
-<BaseLayout pageClass="notebook" title="Xiao Wang | Journey">
+<BaseLayout pageClass="journey-home" title="Xiao Wang | Journey">
   <section class="intro" aria-labelledby="intro-title">
-    <div><p class="note-label">A corner of the internet</p><h1 id="intro-title">Hello, I’m<br />Xiao Wang<span>.</span></h1><p>I’m an engineer and analytics lead at Musket in Houston. I build models and tools that help people make sense of commodity markets.</p></div>
+    <div><p class="eyebrow">A corner of the internet</p><h1 id="intro-title">Hello, I’m<br />Xiao Wang<span>.</span></h1><p>I’m an engineer and analytics lead at Musket in Houston. I build models and tools that help people make sense of commodity markets.</p></div>
     <svg class="sketch" viewBox="0 0 240 205" aria-hidden="true">
       <path d="M23 176q96-7 194 0M96 173l24-54 40-46M121 120l-17-7 42-54M138 48q25-30 55-11l23 30-75 17zM89 174q24-20 53-1" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M148 85l-58 65 106-54z" fill="#efca74" opacity=".35"/><path d="m81 109 8 4m-15 17 6 1m100-35-4 8m17-7 2 7" stroke="#a15c38" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M148 85l-58 65 106-54z" fill="#9bb8f3" opacity=".35"/><path d="m81 109 8 4m-15 17 6 1m100-35-4 8m17-7 2 7" stroke="#2857d5" stroke-width="2.5" stroke-linecap="round"/>
     </svg>
   </section>
-  <nav class="index-links" aria-label="Notebook contents"><a href="#journey"><i>i</i> journey</a><a href="#work"><i>ii</i> work</a><a href="/cv/"><i>iii</i> cv</a><a href="#contact"><i>iv</i> socials</a></nav>
+  <nav class="index-links" aria-label="Home sections"><a href="#journey"><i>i</i> journey</a><a href="#work"><i>ii</i> work</a><a href="/cv/"><i>iii</i> cv</a><a href="#contact"><i>iv</i> socials</a></nav>
   <section id="journey" class="journal-section" aria-labelledby="journey-title">
-    <p class="note-label">i / Four cities</p><h2 id="journey-title">Journey</h2>
+    <p class="eyebrow">i / Four cities</p><h2 id="journey-title">Journey</h2>
     <nav class="city-links" aria-label="Journey stops">{stops.map((s,i) => <a href={'#'+s.city.toLowerCase()}><span>0{i+1}</span>{s.city}</a>)}</nav>
-    <ol class="city-list">{stops.map(s => <li id={s.city.toLowerCase()}><div class="stamp" aria-hidden="true">{s.icon}</div><div><p class="note-label">{s.chapter}</p><h3>{s.city}</h3><p class="chapter-title">{s.title}</p><p>{s.copy}</p></div></li>)}</ol>
+    <div class="timeline-route" data-journey>
+      <svg class="route-line" data-route viewBox="0 0 32 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="route-track" d="M16 0 C27 10 6 22 16 33 S25 56 16 66 S5 88 16 100" />
+        <path class="route-ink" pathLength="100" d="M16 0 C27 10 6 22 16 33 S25 56 16 66 S5 88 16 100" />
+      </svg>
+      <ol class="city-list">
+        {stops.map((s, i) => {
+          const id = s.city.toLowerCase();
+          const alt = ['Illustration of the Temple of Heaven in Beijing', 'Illustration of the Chicago skyline along Lake Michigan', 'Illustration of Boston brownstones', 'Illustration of the Houston skyline from Buffalo Bayou Park'][i];
+          return <li id={id} class="city-stop">
+            <span class="city-dot" aria-hidden="true"></span>
+            <img class="city-image" src={'/images/journey/' + id + '.svg'} width="480" height="270" alt={alt} loading="lazy" />
+            <div class="city-copy"><p class="eyebrow">{s.chapter}</p><h3>{s.city}</h3><p class="chapter-title">{s.title}</p><p>{s.copy}</p></div>
+          </li>;
+        })}
+      </ol>
+    </div>
   </section>
   <section id="work" class="journal-section" aria-labelledby="work-title">
-    <p class="note-label">ii / At Musket</p><h2 id="work-title">Work</h2><p>My team works on trading risk, vessel tracking and global flows, and the data tools that bring research into daily decisions.</p><a class="journal-link" href="/cv/">Read my CV ↗</a>
+    <p class="eyebrow">ii / At Musket</p><h2 id="work-title">Work</h2><p>My team works on trading risk, vessel tracking and global flows, and the data tools that bring research into daily decisions.</p><a class="journal-link" href="/cv/">Read my CV ↗</a>
   </section>
 </BaseLayout>
+<script>
+  const journey = document.querySelector<HTMLElement>('[data-journey]');
+  if (journey) {
+    const route = journey.querySelector<SVGSVGElement>('[data-route]');
+    const stops = Array.from(journey.querySelectorAll<HTMLElement>('.city-stop'));
+    const dots = Array.from(journey.querySelectorAll<HTMLElement>('.city-dot'));
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (route && dots.length > 1) {
+      let frame = 0;
+      function draw() {
+        frame = 0;
+        if (!journey || !route) return;
+        const top = journey.getBoundingClientRect().top;
+        const centers = dots.map(dot => {
+          const rect = dot.getBoundingClientRect();
+          return rect.top + rect.height / 2;
+        });
+        const first = centers[0];
+        const span = Math.max(1, centers[centers.length - 1] - first);
+        const trigger = window.innerHeight * .68;
+        const active = !motion.matches;
+        const progress = active ? Math.min(1, Math.max(0, (trigger - first) / span)) : 1;
+        const ys = centers.map(center => 100 * (center - first) / span);
+        const path = ys.slice(1).reduce((d, y, i) => {
+          const previous = ys[i];
+          const bend = i % 2 ? -10 : 10;
+          return d + ' C' + (16 + bend) + ' ' + (previous + (y - previous) / 3)
+            + ' ' + (16 + bend) + ' ' + (y - (y - previous) / 3) + ' 16 ' + y;
+        }, 'M16 0');
+        route.querySelectorAll('path').forEach(node => {
+          if (node.getAttribute('d') !== path) node.setAttribute('d', path);
+        });
+        route.style.top = (first - top) + 'px';
+        route.style.height = span + 'px';
+        route.style.setProperty('--route-progress', String(progress));
+        stops.forEach((stop, i) => stop.classList.toggle('is-reached', !active || centers[i] <= trigger));
+        journey.classList.toggle('has-motion', active);
+      }
+      const schedule = () => { if (!frame) frame = requestAnimationFrame(draw); };
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule);
+      motion.addEventListener('change', schedule);
+      if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(journey);
+      draw();
+    }
+  }
+</script>
 <style>
-  h1,h2,h3{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.045em}
-  h1{font-size:clamp(3.4rem,9vw,6.7rem);line-height:.99} h1 span{color:#a15c38}
-  h2{font-size:clamp(2.9rem,7vw,4.5rem)} h3{font-size:2.65rem}
-  .intro{display:grid;grid-template-columns:1fr .52fr;gap:1rem;align-items:center;padding:clamp(3.5rem,10vw,7rem) 0 2.4rem}
-  .intro p:last-child{max-width:31rem;margin:1.6rem 0 0}
-  .sketch{width:100%;color:#82543a;transform:rotate(4deg)}
-  .note-label{font:600 .74rem/1.5 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#875236;margin:0 0 .8rem}
-  .index-links,.city-links{display:flex;flex-wrap:wrap;gap:.75rem 1.8rem;border-block:1px solid #d9cbb8;padding:1rem 0}
-  .index-links a,.city-links a,.journal-link{font-family:Georgia,serif;font-size:1.15rem;color:#653f2d}
+  .intro{display:grid;grid-template-columns:minmax(0,1fr) .45fr;gap:2rem;align-items:center;padding:clamp(3.5rem,10vw,7rem) 0 2.4rem}
+  .intro h1 span{color:var(--accent)}
+  .intro p:last-child{max-width:34rem;margin:1.6rem 0 0;color:var(--muted);font-size:1.125rem}
+  .sketch{width:100%;max-width:16rem;color:var(--accent);transform:rotate(4deg)}
+  .index-links,.city-links{display:flex;flex-wrap:wrap;gap:.65rem 1.65rem;border-block:1px solid var(--line);padding:1rem 0}
+  .index-links a,.city-links a,.journal-link{font-weight:600;color:var(--accent)}
   .index-links a:hover,.city-links a:hover,.journal-link:hover{text-decoration:underline;text-underline-offset:4px}
-  .index-links i,.city-links span{color:#875236;margin-right:.5rem;font-size:.8rem}
-  .journal-section{padding:3.6rem 0 2.5rem}
-  .city-links{margin:1.7rem 0;border-top:0}
+  .index-links i,.city-links span{color:var(--muted);margin-right:.5rem;font-size:.8rem}
+  .journal-section{padding:clamp(3rem,7vw,6rem) 0 2.5rem}
+  .city-links{margin:1.25rem 0 2rem;border-top:0}
+  .timeline-route{position:relative}
+  .route-line{display:none;position:absolute;left:50%;transform:translateX(-50%);width:32px;pointer-events:none;overflow:visible}
+  .has-motion .route-line{display:block}
+  .route-line path{fill:none;stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linecap:round}
+  .route-track{stroke:var(--line)}
+  .route-ink{stroke:var(--accent);clip-path:inset(0 0 calc((1 - var(--route-progress, 0)) * 100%) 0)}
   .city-list{list-style:none;margin:0;padding:0}
-  .city-list li{display:grid;grid-template-columns:4.5rem 1fr;gap:1.25rem;padding:2rem .7rem;border-bottom:1px dashed #ccbda8;scroll-margin-top:1rem}
-  .city-list li:target{background:#f2e5d1}
-  .city-list li p:last-child{margin-bottom:0;max-width:37rem}
-  .stamp{font-family:Georgia,serif;font-size:1.65rem;color:#875236;border:1px solid #b78462;border-radius:40%;width:3.4rem;height:3.4rem;display:grid;place-items:center;transform:rotate(-9deg)}
-  .chapter-title{font-style:italic;color:#764831;margin:.6rem 0}
+  .city-stop{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 3rem minmax(0,1fr);gap:0 clamp(.5rem,2vw,1.75rem);align-items:center;padding:1.5rem 0 2.5rem;scroll-margin-top:2rem}
+  .city-image{grid-area:1/1;display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:1rem;border:1px solid var(--line);transition:transform .65s cubic-bezier(.2,.7,.2,1),opacity .6s ease}
+  .city-copy{grid-area:1/3;color:var(--muted)}
+  .city-copy p:last-child{margin-bottom:0}
+  .city-copy h3{color:var(--ink)}
+  .city-stop:nth-child(even) .city-image{grid-column:3}
+  .city-stop:nth-child(even) .city-copy{grid-column:1;text-align:right}
+  .city-dot{grid-area:1/2;justify-self:center;width:1rem;height:1rem;border:2px solid var(--accent);border-radius:50%;background:var(--accent);z-index:1;transition:transform .35s ease,background-color .35s ease}
+  .has-motion .city-stop:not(.is-reached) .city-dot{background:var(--bg);transform:scale(.78)}
+  .has-motion .city-stop:not(.is-reached) .city-image{opacity:.76;transform:translateY(.7rem) scale(.98)}
+  .city-stop:target h3{color:var(--accent)}
+  .chapter-title{font-weight:600;color:var(--ink);margin:.55rem 0}
   #work h2{margin-bottom:1rem}
-  @media(max-width:520px){.intro{grid-template-columns:1fr}.sketch{width:8rem;justify-self:end}.city-list li{grid-template-columns:2.7rem 1fr;gap:.75rem}.stamp{width:2.5rem;height:2.5rem}}
+  #work p:not(.eyebrow){color:var(--muted);max-width:38rem}
+  @media(max-width:700px){
+    .intro{grid-template-columns:1fr;gap:1rem}
+    .sketch{width:8rem;justify-self:end}
+    .route-line{left:.75rem}
+    .city-stop,.city-stop:nth-child(even){grid-template-columns:1.5rem minmax(0,1fr);gap:.85rem 1rem;padding:1rem 0 2rem}
+    .city-stop .city-dot{grid-area:1/1;align-self:start;margin-top:.6rem}
+    .city-stop .city-copy,.city-stop:nth-child(even) .city-copy{grid-area:1/2;text-align:left}
+    .city-stop .city-image,.city-stop:nth-child(even) .city-image{grid-area:2/2}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .route-line,.has-motion .route-line{display:none}
+    .has-motion .city-stop:not(.is-reached) .city-image{transform:none;opacity:1}
+    .has-motion .city-stop:not(.is-reached) .city-dot{transform:none;background:var(--accent)}
+  }
 </style>
