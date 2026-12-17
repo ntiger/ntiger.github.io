@@ -4,8 +4,8 @@
   --muted:#526078;
   --accent:#234cc2;
   --line:#d4d8e0;
-  --font:'DM Sans',system-ui,sans-serif;
-  --heading:'Newsreader',Georgia,serif;
+  --font: "DM Sans", system-ui, sans-serif;
+  --heading: var(--font);
   --gutter:clamp(1.25rem,5vw,5rem);
   --measure:1160px;
   --space:clamp(3rem,6vw,5.5rem);
